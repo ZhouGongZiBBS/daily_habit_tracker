@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Activity Allowance Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Activity Allowance Tracker</h1>
+            <div class="balance-display">
+                <span class="balance-label">Current Balance:</span>
+                <span class="balance-amount" id="totalBalance">$0.00</span>
+                <button class="btn-edit-balance" onclick="editBalance()" title="Edit Balance">✏️</button>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-button active" onclick="switchTab('daily')">Daily Check-in</button>
+            <button class="tab-button" onclick="switchTab('history')">Expense History</button>
+            <button class="tab-button" onclick="switchTab('activities')">Manage Activities</button>
+        </div>
+
+        <!-- Daily Check-in Tab -->
+        <div id="daily-tab" class="tab-content active">
+            <div class="date-display">
+                <h2 id="currentDate"></h2>
+                <div class="date-override-controls">
+                    <input type="date" id="dateOverrideInput" class="date-input" />
+                    <button onclick="setDateOverride()" class="btn-set-date">Set Date</button>
+                    <button onclick="resetToToday()" class="btn-reset-date">Reset to Today</button>
+                </div>
+            </div>
+            
+            <div class="daily-stats">
+                <div class="stat-card earnings">
+                    <span class="stat-label">Today's Earnings:</span>
+                    <span class="stat-value" id="todayEarnings">$0.00</span>
+                </div>
+                <div class="stat-card expenses">
+                    <span class="stat-label">Today's Expenses:</span>
+                    <span class="stat-value" id="todayExpenses">$0.00</span>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h3>✅ Complete Activities</h3>
+            </div>
+            <div class="checklist" id="dailyChecklist">
+                <p class="empty-state">No activities added yet. Go to "Manage Activities" to add some!</p>
+            </div>
+
+            <div class="section-header">
+                <h3>💳 Record Expenses</h3>
+            </div>
+            <div class="expense-section">
+                <div class="expense-input-group">
+                    <input type="text" id="expenseItem" placeholder="What did you spend on?" />
+                    <input type="number" id="expenseAmount" placeholder="Amount ($)" step="0.01" min="0" />
+                    <button onclick="addExpense()" class="btn-expense">Add Expense</button>
+                </div>
+                
+                <div class="expenses-list" id="expensesList">
+                    <p class="empty-state">No expenses recorded today.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Activities Tab -->
+        <div id="activities-tab" class="tab-content">
+            <div class="add-activity-section">
+                <h2>Add New Activity</h2>
+                <div class="input-group">
+                    <input type="text" id="activityName" placeholder="Activity name (e.g., Exercise, Reading)" />
+                    <input type="number" id="activityValue" placeholder="Allowance ($)" step="0.01" min="0" />
+                    <input type="number" id="activityDays" placeholder="Days in row" min="1" value="1" />
+                    <button onclick="addActivity()" class="btn-primary">Add Activity</button>
+                </div>
+            </div>
+
+            <div class="activities-list">
+                <h2>Your Activities</h2>
+                <div id="activitiesList">
+                    <p class="empty-state">No activities yet. Add one above!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expense History Tab -->
+        <div id="history-tab" class="tab-content">
+            <div class="history-header">
+                <h2>📜 Expense History</h2>
+                <div class="history-summary">
+                    <span class="history-total-label">All-Time Total Spent:</span>
+                    <span class="history-total-amount" id="allTimeExpenses">$0.00</span>
+                </div>
+            </div>
+            
+            <div class="history-add-section">
+                <h3>➕ Add Expense to History</h3>
+                <div class="history-input-group">
+                    <input type="date" id="historyExpenseDate" class="history-date-input" />
+                    <input type="text" id="historyExpenseItem" placeholder="What did you spend on?" />
+                    <input type="number" id="historyExpenseAmount" placeholder="Amount ($)" step="0.01" min="0" />
+                    <button onclick="addHistoryExpense()" class="btn-add-history">Add Expense</button>
+                </div>
+            </div>
+            
+            <div class="history-list" id="expenseHistoryList">
+                <p class="empty-state">No expense history yet.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for editing balance -->
+    <div class="modal-overlay" id="balanceModal" onclick="closeModalOnOverlay(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h2>Edit Balance</h2>
+            <input type="number" id="balanceInput" class="modal-input" placeholder="Enter new balance" step="0.01" />
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeBalanceModal()">Cancel</button>
+                <button class="btn-save" onclick="saveBalance()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
